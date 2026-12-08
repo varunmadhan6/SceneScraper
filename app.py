@@ -10,6 +10,7 @@ import re
 import sys
 import threading
 from collections import Counter
+from dataclasses import dataclass
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -51,12 +52,25 @@ BENCHMARK = [
     ("a whole life is secretly broadcast as a television show", "The Truman Show"),
 ]
 
+@dataclass(frozen=True)
+class RetrievalConfig:
+    remove_stop_words: bool = True
+    suffix_normalization: bool = True
+    expand_synonyms: bool = True
+    k1: float = 1.5
+    b: float = 0.75
+
+
+DEFAULT_CONFIG = RetrievalConfig()
 DATA_LOCK = threading.Lock()
-DATA_STATE: dict = {"status": "loading", "count": 0, "error": None, "documents": [], "df": {}, "avg_len": 0.0, "n": 0}
+DATA_STATE: dict = {"status": "loading", "count": 0, "error": None, "documents": [],
+                    "df": {}, "inverted_index": {}, "avg_len": 0.0, "n": 0}
 
 
-def normalize(word: str) -> str:
+def normalize(word: str, suffix_normalization: bool = True) -> str:
     word = re.sub(r"[^a-z0-9]", "", word.lower())
+    if not suffix_normalization:
+        return word
     if len(word) > 5 and word.endswith("ies"):
         return word[:-3] + "y"
     if len(word) > 4 and word.endswith("ing"):
@@ -68,16 +82,20 @@ def normalize(word: str) -> str:
     return word
 
 
-def tokenize(text: str) -> list[str]:
-    return [t for raw in re.findall(r"[a-z0-9]+", text.lower()) if len(t := normalize(raw)) > 1 and t not in STOP_WORDS]
+def tokenize(text: str, config: RetrievalConfig = DEFAULT_CONFIG) -> list[str]:
+    return [t for raw in re.findall(r"[a-z0-9]+", text.lower())
+            if len(t := normalize(raw, config.suffix_normalization)) > 1
+            and (not config.remove_stop_words or t not in STOP_WORDS)]
 
 
-def expand_query(query: str) -> dict[str, float]:
+def expand_query(query: str, config: RetrievalConfig = DEFAULT_CONFIG) -> dict[str, float]:
     terms: dict[str, float] = {}
-    for term in tokenize(query):
+    for term in tokenize(query, config):
         terms[term] = terms.get(term, 0) + 1
-        for related in EXPANSIONS.get(term, []):
-            expanded = normalize(related)
+        # Canonicalize only the lookup key even when indexed words stay unstemmed.
+        related_terms = EXPANSIONS.get(normalize(term), []) if config.expand_synonyms else []
+        for related in related_terms:
+            expanded = normalize(related, config.suffix_normalization)
             terms[expanded] = max(terms.get(expanded, 0), 0.55)
     return terms
 
@@ -97,47 +115,60 @@ def find_dataset_csv(download_path: str) -> Path:
     raise FileNotFoundError(f"No CSV with Title and Plot columns found under {download_path}")
 
 
+def download_dataset_csv() -> Path:
+    os.environ.setdefault("KAGGLEHUB_CACHE", str(ROOT / ".cache" / "kagglehub"))
+    import kagglehub
+
+    print(f"Downloading or locating Kaggle dataset: {DATASET_HANDLE}", flush=True)
+    return find_dataset_csv(kagglehub.dataset_download(DATASET_HANDLE)).resolve()
+
+
+def build_index(csv_path: Path, config: RetrievalConfig = DEFAULT_CONFIG) -> dict:
+    """Build an independent index with the same preprocessing used for its queries."""
+    documents = []
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        for row in reader:
+            normalized_row = {(key or "").strip().lower(): (value or "").strip() for key, value in row.items()}
+            title, plot = normalized_row.get("title", ""), normalized_row.get("plot", "")
+            if not title or not plot:
+                continue
+            year = normalized_row.get("release year", normalized_row.get("year", ""))
+            genre = normalized_row.get("genre", "")
+            text = f"{title} {year} {genre} {plot}"
+            tf = Counter(tokenize(text, config))
+            documents.append({"title": title, "year": year, "genre": genre, "plot": plot, "tf": tf, "length": sum(tf.values())})
+
+    if not documents:
+        raise ValueError(f"No valid title and plot rows were found in {csv_path}")
+    df: Counter = Counter()
+    inverted_index: dict[str, list[tuple[int, int]]] = {}
+    total_length = 0
+    for doc_id, doc in enumerate(documents):
+        df.update(doc["tf"].keys())
+        for term, tf in doc["tf"].items():
+            inverted_index.setdefault(term, []).append((doc_id, tf))
+        total_length += doc["length"]
+    for doc in documents:
+        norm_sq = 0.0
+        for term, tf in doc["tf"].items():
+            idf = math.log(1 + (len(documents) - df[term] + 0.5) / (df[term] + 0.5))
+            weight = (1 + math.log(tf)) * idf
+            norm_sq += weight * weight
+        doc["vector_norm"] = math.sqrt(norm_sq)
+    return {"status": "ready", "count": len(documents), "error": None, "documents": documents,
+            "df": dict(df), "inverted_index": inverted_index, "avg_len": total_length / len(documents),
+            "n": len(documents), "config": config}
+
+
 def load_dataset() -> None:
     try:
-        os.environ.setdefault("KAGGLEHUB_CACHE", str(ROOT / ".cache" / "kagglehub"))
-        import kagglehub
-
-        print(f"Downloading or locating Kaggle dataset: {DATASET_HANDLE}", flush=True)
-        download_path = kagglehub.dataset_download(DATASET_HANDLE)
-        csv_path = find_dataset_csv(download_path)
+        csv_path = download_dataset_csv()
         print(f"Loading movie plots from {csv_path}", flush=True)
-        documents = []
-        with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
-            reader = csv.DictReader(stream)
-            for row in reader:
-                normalized_row = {(key or "").strip().lower(): (value or "").strip() for key, value in row.items()}
-                title, plot = normalized_row.get("title", ""), normalized_row.get("plot", "")
-                if not title or not plot:
-                    continue
-                year = normalized_row.get("release year", normalized_row.get("year", ""))
-                genre = normalized_row.get("genre", "")
-                text = f"{title} {year} {genre} {plot}"
-                tf = Counter(tokenize(text))
-                documents.append({"title": title, "year": year, "genre": genre, "plot": plot, "tf": tf, "length": sum(tf.values())})
-
-        if not documents:
-            raise ValueError(f"No valid title and plot rows were found in {csv_path}")
-        df: Counter = Counter()
-        total_length = 0
-        for doc in documents:
-            df.update(doc["tf"].keys())
-            total_length += doc["length"]
-        for doc in documents:
-            norm_sq = 0.0
-            for term, tf in doc["tf"].items():
-                idf = math.log(1 + (len(documents) - df[term] + 0.5) / (df[term] + 0.5))
-                weight = (1 + math.log(tf)) * idf
-                norm_sq += weight * weight
-            doc["vector_norm"] = math.sqrt(norm_sq)
+        data = build_index(csv_path)
         with DATA_LOCK:
-            DATA_STATE.update(status="ready", count=len(documents), error=None, documents=documents,
-                              df=dict(df), avg_len=total_length / len(documents), n=len(documents))
-        print(f"SceneScraper indexed {len(documents):,} movies.", flush=True)
+            DATA_STATE.update(data)
+        print(f"SceneScraper indexed {data['count']:,} movies.", flush=True)
     except Exception as exc:
         if isinstance(exc, ModuleNotFoundError) and exc.name == "kagglehub":
             message = "KaggleHub is missing from this Python environment. Install requirements with .venv/bin/python -m pip install -r requirements.txt, then restart with .venv/bin/python app.py."
@@ -148,45 +179,68 @@ def load_dataset() -> None:
         print(f"Dataset loading failed: {message}", file=sys.stderr, flush=True)
 
 
-def rank_movies(query: str, method: str = "bm25", limit: int | None = 5) -> list[dict]:
-    terms = expand_query(query)
+def _rank_documents(terms: dict[str, float], method: str, data: dict) -> list[tuple[int, float]]:
+    """Score matching postings without reading or formatting movie plots."""
     if not terms:
         return []
-    with DATA_LOCK:
-        docs = DATA_STATE["documents"]
-        df = DATA_STATE["df"]
-        n = DATA_STATE["n"]
-        avg_len = DATA_STATE["avg_len"] or 1.0
-    scored = []
+    docs, df, n = data["documents"], data["df"], data["n"]
+    config = data.get("config", DEFAULT_CONFIG)
+    avg_len = data["avg_len"] or 1.0
+    scores: dict[int, float] = {}
+    dot_terms: dict[int, list[float]] = {}
     q_weights = {}
+    query_idfs = {}
     for term, qf in terms.items():
         term_df = df.get(term, 0)
         idf = math.log(1 + (n - term_df + 0.5) / (term_df + 0.5)) if n else 0
+        query_idfs[term] = idf
         q_weights[term] = (1 + math.log(qf)) * idf
     query_norm = math.sqrt(sum(weight * weight for weight in q_weights.values()))
-    for doc in docs:
-        score = 0.0
-        if method == "bm25":
-            for term, qf in terms.items():
-                tf = doc["tf"].get(term, 0)
-                if not tf:
-                    continue
-                term_df = df.get(term, 0)
-                idf = math.log(1 + (n - term_df + 0.5) / (term_df + 0.5))
-                k1, b = 1.5, 0.75
-                score += qf * idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * doc["length"] / avg_len))
-        else:
-            dot = sum((1 + math.log(doc["tf"][term])) * q_weights[term]
-                      for term in terms if doc["tf"].get(term, 0))
-            score = dot / (doc["vector_norm"] * query_norm) if doc["vector_norm"] and query_norm else 0.0
+    # Accumulate in query-term order, as in the full-scan implementation.
+    for term, qf in terms.items():
+        idf = query_idfs[term]
+        for doc_id, tf in data["inverted_index"].get(term, []):
+            if method == "bm25":
+                doc = docs[doc_id]
+                k1, b = config.k1, config.b
+                contribution = qf * idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * doc["length"] / avg_len))
+                scores[doc_id] = scores.get(doc_id, 0.0) + contribution
+            else:
+                dot_terms.setdefault(doc_id, []).append((1 + math.log(tf)) * idf * q_weights[term])
+    if method != "bm25":
+        # Keep sum()'s floating-point behavior from the original dot product.
+        scores = {doc_id: sum(parts) for doc_id, parts in dot_terms.items()}
+    scored = []
+    for doc_id, score in scores.items():
+        if method != "bm25":
+            norm = docs[doc_id]["vector_norm"]
+            score = score / (norm * query_norm) if norm and query_norm else 0.0
         if score > 0:
-            matched = [term for term in terms if doc["tf"].get(term, 0)]
-            sentences = re.split(r"(?<=[.!?])\s+", doc["plot"])
-            snippet = max(sentences, key=lambda sentence: sum(token in terms for token in tokenize(sentence)), default=doc["plot"])
-            scored.append({"title": doc["title"], "year": doc["year"], "genre": doc["genre"],
-                           "plot": doc["plot"], "snippet": snippet, "score": score, "matched": matched})
-    scored.sort(key=lambda result: (-result["score"], result["title"].casefold()))
-    return scored if limit is None else scored[:limit]
+            scored.append((doc_id, score))
+    # The document ID preserves original CSV order for equal scores and titles.
+    scored.sort(key=lambda item: (-item[1], docs[item[0]]["title"].casefold(), item[0]))
+    return scored
+
+
+def _format_result(doc: dict, score: float, terms: dict[str, float],
+                   config: RetrievalConfig = DEFAULT_CONFIG) -> dict:
+    matched = [term for term in terms if doc["tf"].get(term, 0)]
+    sentences = re.split(r"(?<=[.!?])\s+", doc["plot"])
+    snippet = max(sentences, key=lambda sentence: sum(token in terms for token in tokenize(sentence, config)), default=doc["plot"])
+    return {"title": doc["title"], "year": doc["year"], "genre": doc["genre"],
+            "plot": doc["plot"], "snippet": snippet, "score": score, "matched": matched}
+
+
+def rank_movies(query: str, method: str = "bm25", limit: int | None = 5, *, data: dict | None = None) -> list[dict]:
+    if data is None:
+        with DATA_LOCK:
+            data = DATA_STATE.copy()
+    config = data.get("config", DEFAULT_CONFIG)
+    terms = expand_query(query, config)
+    ranked = _rank_documents(terms, method, data)
+    if limit is not None:
+        ranked = ranked[:limit]
+    return [_format_result(data["documents"][doc_id], score, terms, config) for doc_id, score in ranked]
 
 
 def compute_vector_norms() -> None:
@@ -201,12 +255,17 @@ def compute_vector_norms() -> None:
             doc["vector_norm"] = math.sqrt(norm_sq)
 
 
-def evaluate(method: str) -> dict:
+def evaluate(method: str, *, data: dict | None = None) -> dict:
     precision = recall = reciprocal_rank = 0.0
     rows = []
+    if data is None:
+        with DATA_LOCK:
+            data = DATA_STATE.copy()
+    config = data.get("config", DEFAULT_CONFIG)
     for query, expected in BENCHMARK:
-        ranked = rank_movies(query, method, limit=None)
-        position = next((i for i, row in enumerate(ranked) if row["title"].casefold() == expected.casefold()), None)
+        ranked = _rank_documents(expand_query(query, config), method, data)
+        position = next((i for i, (doc_id, _) in enumerate(ranked)
+                         if data["documents"][doc_id]["title"].casefold() == expected.casefold()), None)
         hit_at_5 = position is not None and position < 5
         precision += (1 / 5) if hit_at_5 else 0
         recall += 1 if hit_at_5 else 0
