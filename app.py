@@ -30,26 +30,26 @@ EXPANSIONS = {
     "relive": ["repeat", "repeating", "again"], "day": ["daily"], "alien": ["extraterrestrial"],
 }
 BENCHMARK = [
-    ("a kid defends his house with traps against two burglars", "Home Alone"),
-    ("a shark attacks swimmers at a seaside resort", "Jaws"),
-    ("a weatherman wakes up repeating the same day", "Groundhog Day"),
-    ("a girl follows a yellow brick road with a scarecrow", "The Wizard of Oz"),
-    ("a romance aboard an ocean liner that hits an iceberg", "Titanic"),
-    ("dinosaurs escape from a theme park on an island", "Jurassic Park"),
-    ("a hacker learns reality is a simulation controlled by machines", "The Matrix"),
-    ("a boy hides an alien and helps it phone home", "E.T. the Extra-Terrestrial"),
-    ("a teenager travels to the past in a time traveling car", "Back to the Future"),
-    ("a lion cub returns to take back his kingdom from his uncle", "The Lion King"),
-    ("a clownfish crosses the ocean to rescue his son", "Finding Nemo"),
-    ("a prisoner befriends another inmate and plans a quiet escape", "The Shawshank Redemption"),
-    ("a man recounts his life while waiting at a bus stop", "Forrest Gump"),
-    ("an FBI trainee consults an imprisoned cannibal to catch a killer", "The Silence of the Lambs"),
-    ("a motel guest is murdered in the shower by a killer tied to his mother", "Psycho"),
-    ("a family is snowed in at an isolated hotel with a violent father", "The Shining"),
-    ("scientists trap ghosts with proton packs in New York", "Ghostbusters"),
-    ("a cyborg travels back in time to kill a woman", "The Terminator"),
-    ("a boxer gets a shot at the heavyweight champion", "Rocky"),
-    ("a whole life is secretly broadcast as a television show", "The Truman Show"),
+    ("a kid defends his house with traps against two burglars", "Home Alone", "1990"),
+    ("a shark attacks swimmers at a seaside resort", "Jaws", "1975"),
+    ("a weatherman wakes up repeating the same day", "Groundhog Day", "1993"),
+    ("a girl follows a yellow brick road with a scarecrow", "The Wizard of Oz", "1939"),
+    ("a romance aboard an ocean liner that hits an iceberg", "Titanic", "1997"),
+    ("dinosaurs escape from a theme park on an island", "Jurassic Park", "1993"),
+    ("a hacker learns reality is a simulation controlled by machines", "The Matrix", "1999"),
+    ("a boy hides an alien and helps it phone home", "E.T. the Extra-Terrestrial", "1982"),
+    ("a teenager travels to the past in a time traveling car", "Back to the Future", "1985"),
+    ("a lion cub returns to take back his kingdom from his uncle", "The Lion King", "1994"),
+    ("a clownfish crosses the ocean to rescue his son", "Finding Nemo", "2003"),
+    ("a prisoner befriends another inmate and plans a quiet escape", "The Shawshank Redemption", "1994"),
+    ("a man recounts his life while waiting at a bus stop", "Forrest Gump", "1994"),
+    ("an FBI trainee consults an imprisoned cannibal to catch a killer", "The Silence of the Lambs", "1991"),
+    ("a motel guest is murdered in the shower by a killer tied to his mother", "Psycho", "1960"),
+    ("a family is snowed in at an isolated hotel with a violent father", "The Shining", "1980"),
+    ("scientists trap ghosts with proton packs in New York", "Ghostbusters", "1984"),
+    ("a cyborg travels back in time to kill a woman", "The Terminator", "1984"),
+    ("a boxer gets a shot at the heavyweight champion", "Rocky", "1976"),
+    ("a whole life is secretly broadcast as a television show", "The Truman Show", "1998"),
 ]
 
 @dataclass(frozen=True)
@@ -294,13 +294,13 @@ def evaluate(method: str, *, data: dict | None = None) -> dict:
         with DATA_LOCK:
             data = DATA_STATE.copy()
     config = data.get("config", DEFAULT_CONFIG)
-    for query, expected in BENCHMARK:
+    for query, expected, year in BENCHMARK:
         terms = expand_query(query, config)
         ranked = _rank_documents(terms, method, data)
         position = None
         for i, (doc_id, _) in enumerate(ranked):
-            title = data["documents"][doc_id]["title"]
-            if title.casefold() == expected.casefold():
+            doc = data["documents"][doc_id]
+            if doc["title"].casefold() == expected.casefold() and doc["year"] == year:
                 position = i
                 break
 
@@ -308,7 +308,7 @@ def evaluate(method: str, *, data: dict | None = None) -> dict:
         precision += (1 / 5) if hit_at_5 else 0
         recall += 1 if hit_at_5 else 0
         reciprocal_rank += (1 / (position + 1)) if position is not None else 0
-        rows.append({"query": query, "expected": expected, "rank": position + 1 if position is not None else None})
+        rows.append({"query": query, "expected": f"{expected} ({year})", "rank": position + 1 if position is not None else None})
     count = len(BENCHMARK)
     return {"precision_at_5": precision / count, "recall_at_5": recall / count,
             "mrr": reciprocal_rank / count, "rows": rows, "query_count": count}

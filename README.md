@@ -34,7 +34,6 @@ The data source is [Wikipedia Movie Plots on Kaggle](https://www.kaggle.com/data
 - Preprocessing includes tokenization, lowercasing, stop word removal, and suffix normalization. A fixed synonym map expands query terms.
 - Search results show the plot sentence with the most query term matches as a short explanation.
 
-The benchmark pairs 20 scene queries with expected movie titles. Labels are matched by title and do not distinguish remakes or include every potentially relevant movie. These limitations should be considered when interpreting the metrics.
 
 ## Retrieval experiments
 
@@ -90,7 +89,21 @@ Slide-ready observations:
 - Disabling synonyms reduces BM25 top-five hits from 14 to 12. TF-IDF stays at four hits, with slightly lower MRR (0.1485 to 0.1460).
 - Changing `k1` or `b` alone leaves BM25 top-five hits unchanged at 14. Both improve MRR; `b=0.5` improves it more, from 0.4264 to 0.4887.
 
-**Limits:** There are only 20 queries. Settings, including the combined follow-up, were compared on this same benchmark rather than a separate test set. Title-based labels do not distinguish remakes or cover every relevant film. Under the current scoring, each query credits at most one expected title, so **Precision@5 has a maximum of 1/5 = 0.2**. Timing depends on the machine and system load.
+**Limits:** There are only 20 queries. Settings, including the combined follow-up, were compared on this same benchmark rather than a separate test set. Under the current scoring, each query credits at most one expected title, so **Precision@5 has a maximum of 1/5 = 0.2**. Timing depends on the machine and system load.
+
+
+## Evaluation
+
+The benchmark in `app.py` pairs 20 scene queries with an expected movie title and release year. A result only counts if both match because some titles appear more than once in a dataset, such as Psycho (1960 and 1998) and Ghostbusters (1984 and 2016).
+
+Each query has one correct movie. Precision@5 is the share of top 5 results that are correct, so its maximum is 0.20. Recall@5 is the share of queries where the correct movie appears in the top 5. MRR averages the reciprocal rank (1 / rank) of the correct movie across all queries, assigning zero if the correct movie is not retrieved. 
+
+| Method | Precision@5 | Recall@5 | MRR |
+|---|---|---|---|
+| BM25 | 0.140 | 0.700 | 0.426 |
+| TF-IDF cosine | 0.040 | 0.200 | 0.148 |
+
+BM25 places the correct movie in the top 5 for 14 of 20 queries compared with 4 for TF-IDF. It ranks the correct movie at least as high as TF-IDF on every query. The hardest queries for both of the methods are the ones that describe common themes like time travel, prison, or boxing. Other movies that fit a description, such as the 1998 Psycho remake, count as incorrect. 
 
 ## Frontend development
 
