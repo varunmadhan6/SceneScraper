@@ -63,8 +63,7 @@ class RetrievalConfig:
 
 DEFAULT_CONFIG = RetrievalConfig()
 DATA_LOCK = threading.Lock()
-DATA_STATE: dict = {"status": "loading", "count": 0, "error": None, "documents": [],
-                    "df": {}, "inverted_index": {}, "avg_len": 0.0, "n": 0}
+DATA_STATE: dict = {"status": "loading", "count": 0, "error": None, "documents": [], "df": {}, "inverted_index": {}, "avg_len": 0.0, "n": 0}
 
 
 def normalize(word: str, suffix_normalization: bool = True) -> str:
@@ -83,17 +82,30 @@ def normalize(word: str, suffix_normalization: bool = True) -> str:
 
 
 def tokenize(text: str, config: RetrievalConfig = DEFAULT_CONFIG) -> list[str]:
-    return [t for raw in re.findall(r"[a-z0-9]+", text.lower())
-            if len(t := normalize(raw, config.suffix_normalization)) > 1
-            and (not config.remove_stop_words or t not in STOP_WORDS)]
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    tokens = []
+
+    for word in words:
+        normalized_word = normalize(word, config.suffix_normalization)
+        if len(normalized_word) <= 1:
+            continue
+        if config.remove_stop_words and normalized_word in STOP_WORDS:
+            continue
+        tokens.append(normalized_word)
+
+    return tokens
 
 
 def expand_query(query: str, config: RetrievalConfig = DEFAULT_CONFIG) -> dict[str, float]:
     terms: dict[str, float] = {}
     for term in tokenize(query, config):
         terms[term] = terms.get(term, 0) + 1
-        # Canonicalize only the lookup key even when indexed words stay unstemmed.
-        related_terms = EXPANSIONS.get(normalize(term), []) if config.expand_synonyms else []
+
+        if not config.expand_synonyms:
+            continue
+        lookup_key = normalize(term)
+        related_terms = EXPANSIONS.get(lookup_key, [])
+
         for related in related_terms:
             expanded = normalize(related, config.suffix_normalization)
             terms[expanded] = max(terms.get(expanded, 0), 0.55)
@@ -120,11 +132,12 @@ def download_dataset_csv() -> Path:
     import kagglehub
 
     print(f"Downloading or locating Kaggle dataset: {DATASET_HANDLE}", flush=True)
-    return find_dataset_csv(kagglehub.dataset_download(DATASET_HANDLE)).resolve()
+    download_path = kagglehub.dataset_download(DATASET_HANDLE)
+    csv_path = find_dataset_csv(download_path)
+    return csv_path.resolve()
 
 
 def build_index(csv_path: Path, config: RetrievalConfig = DEFAULT_CONFIG) -> dict:
-    """Build an independent index with the same preprocessing used for its queries."""
     documents = []
     with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
@@ -180,7 +193,6 @@ def load_dataset() -> None:
 
 
 def _rank_documents(terms: dict[str, float], method: str, data: dict) -> list[tuple[int, float]]:
-    """Score matching postings without reading or formatting movie plots."""
     if not terms:
         return []
     docs, df, n = data["documents"], data["df"], data["n"]
@@ -192,32 +204,40 @@ def _rank_documents(terms: dict[str, float], method: str, data: dict) -> list[tu
     query_idfs = {}
     for term, qf in terms.items():
         term_df = df.get(term, 0)
-        idf = math.log(1 + (n - term_df + 0.5) / (term_df + 0.5)) if n else 0
+        if n:
+            idf = math.log(1 + (n - term_df + 0.5) / (term_df + 0.5))
+        else:
+            idf = 0
         query_idfs[term] = idf
         q_weights[term] = (1 + math.log(qf)) * idf
     query_norm = math.sqrt(sum(weight * weight for weight in q_weights.values()))
-    # Accumulate in query-term order, as in the full-scan implementation.
+
     for term, qf in terms.items():
         idf = query_idfs[term]
         for doc_id, tf in data["inverted_index"].get(term, []):
             if method == "bm25":
                 doc = docs[doc_id]
                 k1, b = config.k1, config.b
-                contribution = qf * idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * doc["length"] / avg_len))
+                numerator = qf * idf * (tf * (k1 + 1))
+                denominator = tf + k1 * (1 - b + b * doc["length"] / avg_len)
+                contribution = numerator / denominator
                 scores[doc_id] = scores.get(doc_id, 0.0) + contribution
             else:
-                dot_terms.setdefault(doc_id, []).append((1 + math.log(tf)) * idf * q_weights[term])
+                document_weight = (1 + math.log(tf)) * idf
+                contribution = document_weight * q_weights[term]
+                dot_terms.setdefault(doc_id, []).append(contribution)
     if method != "bm25":
-        # Keep sum()'s floating-point behavior from the original dot product.
         scores = {doc_id: sum(parts) for doc_id, parts in dot_terms.items()}
     scored = []
     for doc_id, score in scores.items():
         if method != "bm25":
             norm = docs[doc_id]["vector_norm"]
-            score = score / (norm * query_norm) if norm and query_norm else 0.0
+            if norm and query_norm:
+                score = score / (norm * query_norm)
+            else:
+                score = 0.0
         if score > 0:
             scored.append((doc_id, score))
-    # The document ID preserves original CSV order for equal scores and titles.
     scored.sort(key=lambda item: (-item[1], docs[item[0]]["title"].casefold(), item[0]))
     return scored
 
@@ -226,7 +246,14 @@ def _format_result(doc: dict, score: float, terms: dict[str, float],
                    config: RetrievalConfig = DEFAULT_CONFIG) -> dict:
     matched = [term for term in terms if doc["tf"].get(term, 0)]
     sentences = re.split(r"(?<=[.!?])\s+", doc["plot"])
-    snippet = max(sentences, key=lambda sentence: sum(token in terms for token in tokenize(sentence, config)), default=doc["plot"])
+    snippet = doc["plot"]
+    best_match_count = -1
+    for sentence in sentences:
+        sentence_terms = tokenize(sentence, config)
+        match_count = sum(token in terms for token in sentence_terms)
+        if match_count > best_match_count:
+            snippet = sentence
+            best_match_count = match_count
     return {"title": doc["title"], "year": doc["year"], "genre": doc["genre"],
             "plot": doc["plot"], "snippet": snippet, "score": score, "matched": matched}
 
@@ -240,7 +267,12 @@ def rank_movies(query: str, method: str = "bm25", limit: int | None = 5, *, data
     ranked = _rank_documents(terms, method, data)
     if limit is not None:
         ranked = ranked[:limit]
-    return [_format_result(data["documents"][doc_id], score, terms, config) for doc_id, score in ranked]
+
+    results = []
+    for doc_id, score in ranked:
+        doc = data["documents"][doc_id]
+        results.append(_format_result(doc, score, terms, config))
+    return results
 
 
 def compute_vector_norms() -> None:
@@ -263,9 +295,15 @@ def evaluate(method: str, *, data: dict | None = None) -> dict:
             data = DATA_STATE.copy()
     config = data.get("config", DEFAULT_CONFIG)
     for query, expected in BENCHMARK:
-        ranked = _rank_documents(expand_query(query, config), method, data)
-        position = next((i for i, (doc_id, _) in enumerate(ranked)
-                         if data["documents"][doc_id]["title"].casefold() == expected.casefold()), None)
+        terms = expand_query(query, config)
+        ranked = _rank_documents(terms, method, data)
+        position = None
+        for i, (doc_id, _) in enumerate(ranked):
+            title = data["documents"][doc_id]["title"]
+            if title.casefold() == expected.casefold():
+                position = i
+                break
+
         hit_at_5 = position is not None and position < 5
         precision += (1 / 5) if hit_at_5 else 0
         recall += 1 if hit_at_5 else 0

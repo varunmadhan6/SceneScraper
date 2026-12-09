@@ -1,5 +1,3 @@
-"""Run ten planned retrieval comparisons and one follow-up against the unchanged benchmark."""
-
 import argparse
 import gc
 import hashlib
@@ -33,7 +31,6 @@ STUDY_NOTE = ("The final combined setup was selected after the ten planned compa
 
 def measure_setup(name, method, data, repeats):
     report = app.evaluate(method, data=data)
-    # Warm every query once, then time the same complete top-five search path.
     for query, _ in app.BENCHMARK:
         app.rank_movies(query, method, 5, data=data)
     samples = [[] for _ in app.BENCHMARK]
@@ -86,14 +83,12 @@ def run_experiments(csv_path, repeats):
     for name, config, methods in PLAN:
         next_preprocessing = (config.remove_stop_words, config.suffix_normalization)
         if preprocessing != next_preprocessing:
-            # Only one index is retained; release it before building another.
             data = None
             gc.collect()
             print(f"Building index for {name}...", flush=True)
             data = app.build_index(csv_path, config)
             preprocessing = next_preprocessing
         else:
-            # Synonyms and BM25 parameters affect queries/scoring, not indexed terms.
             data["config"] = config
         for method in methods:
             result = measure_setup(name, method, data, repeats)
