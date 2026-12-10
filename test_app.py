@@ -163,7 +163,7 @@ class RetrievalTests(unittest.TestCase):
 
     def test_evaluation_preserves_metrics_without_reading_plots(self):
         self.index([(title, "ocean") for title in "ABCDEF"])
-        benchmark = [("ocean", "a"), ("ocean", "F"), ("castle", "Missing")]
+        benchmark = [("ocean", "a", ""), ("ocean", "F", ""), ("castle", "Missing", "")]
         # Evaluation should not need plot content at all.
         for doc in app.DATA_STATE["documents"]:
             del doc["plot"]
@@ -174,8 +174,8 @@ class RetrievalTests(unittest.TestCase):
                         report = app.evaluate(method)
                 self.assertEqual(report["query_count"], 3)
                 self.assertEqual(report["rows"], [
-                    {"query": query, "expected": expected, "rank": rank}
-                    for (query, expected), rank in zip(benchmark, (1, 6, None))])
+                    {"query": query, "expected": f"{expected} ({year})", "rank": rank}
+                    for (query, expected, year), rank in zip(benchmark, (1, 6, None))])
                 self.assertAlmostEqual(report["precision_at_5"], 1 / 15)
                 self.assertAlmostEqual(report["recall_at_5"], 1 / 3)
                 self.assertAlmostEqual(report["mrr"], (1 + 1 / 6) / 3)

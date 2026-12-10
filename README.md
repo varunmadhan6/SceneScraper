@@ -41,7 +41,7 @@ The completed retrieval changes are:
 
 - **TF-IDF correction:** The similarity calculation now applies the word-rarity weight (IDF) to both the query and movie. Previously the movie's contribution omitted IDF even though its vector length included it, making the calculation inconsistent.
 - **Inverted index:** Each word maps to movie IDs and term frequencies. Both ranking methods score only movies containing a query term, avoiding a scan of every movie.
-- **Excerpts after ranking:** Search ranks IDs and scores first, selects the requested results, then generates their matched terms and plot excerpts. This avoids processing plots that will not be shown. Evaluation uses titles and ranks and skips excerpt generation entirely.
+- **Excerpts after ranking:** Search ranks IDs and scores first, selects the requested results, then generates their matched terms and plot excerpts. This avoids processing plots that will not be shown. Evaluation uses titles, release years, and ranks and skips excerpt generation entirely.
 
 After the Python setup above, reproduce the experiment with:
 
@@ -61,40 +61,40 @@ To use the same downloaded dataset version without network access:
 
 ### Recorded results
 
-The saved run uses Kaggle dataset version **1**, **34,886 movies**, and the unchanged **20-query benchmark**, with Python 3.14.0 and KaggleHub 1.0.3.
+The saved run uses Kaggle dataset version **1**, **34,886 movies**, and the **20-query benchmark with release-year labels**, with Python 3.12.6 and KaggleHub 1.0.3.
 
 Search time is the median of three batch means after one warm-up pass. Each pass searches all 20 queries and includes query processing, ranking, and top-five excerpts; it excludes loading, indexing, evaluation, and HTTP. These timings compare settings in the updated implementation. The saved experiment does **not** measure the speedup from the inverted index or deferred excerpts against the old implementation.
 
 | Method | Setup | Top-one hits /20 | Top-five hits /20 | Precision@5 | Recall@5 | MRR | ms/search |
 |---|---|---:|---:|---:|---:|---:|---:|
-| BM25 | Baseline | 4 | 14 | 0.140 | 0.700 | 0.4264 | 160.39 |
-| TF-IDF | Baseline | 1 | 4 | 0.040 | 0.200 | 0.1485 | 225.39 |
-| BM25 | Stop-word removal off | 5 | 13 | 0.130 | 0.650 | 0.4447 | 458.44 |
-| TF-IDF | Stop-word removal off | 1 | 5 | 0.050 | 0.250 | 0.1504 | 613.93 |
-| BM25 | Suffix normalization off | 7 | 15 | 0.150 | 0.750 | 0.4996 | 125.41 |
-| TF-IDF | Suffix normalization off | 1 | 8 | 0.080 | 0.400 | 0.1969 | 190.52 |
-| BM25 | Synonyms off | 5 | 12 | 0.120 | 0.600 | 0.4269 | 151.88 |
-| TF-IDF | Synonyms off | 1 | 4 | 0.040 | 0.200 | 0.1460 | 209.05 |
-| BM25 | k1 = 1.2 | 5 | 14 | 0.140 | 0.700 | 0.4425 | 159.74 |
-| BM25 | b = 0.5 | 6 | 14 | 0.140 | 0.700 | 0.4887 | 159.13 |
-| BM25 | Suffix normalization off + b = 0.5 | 7 | **16** | **0.160** | **0.800** | **0.5130** | 124.66 |
+| BM25 | Baseline | 4 | 14 | 0.140 | 0.700 | 0.4264 | 17.00 |
+| TF-IDF | Baseline | 1 | 4 | 0.040 | 0.200 | 0.1481 | 56.50 |
+| BM25 | Stop-word removal off | 5 | 13 | 0.130 | 0.650 | 0.4447 | 46.25 |
+| TF-IDF | Stop-word removal off | 1 | 5 | 0.050 | 0.250 | 0.1499 | 141.98 |
+| BM25 | Suffix normalization off | 6 | 14 | 0.140 | 0.700 | 0.4551 | 18.69 |
+| TF-IDF | Suffix normalization off | 1 | 8 | 0.080 | 0.400 | 0.1939 | 47.06 |
+| BM25 | Synonyms off | 5 | 12 | 0.120 | 0.600 | 0.4269 | 16.17 |
+| TF-IDF | Synonyms off | 1 | 4 | 0.040 | 0.200 | 0.1455 | 56.44 |
+| BM25 | k1 = 1.2 | 5 | 14 | 0.140 | 0.700 | 0.4425 | 17.18 |
+| BM25 | b = 0.5 | 5 | 14 | 0.140 | 0.700 | 0.4637 | 17.63 |
+| BM25 | Suffix normalization off + b = 0.5 | 6 | **15** | **0.150** | **0.750** | **0.4693** | 14.38 |
 
-**Winner by top-five hits, using MRR to break ties:** BM25 with stop-word removal **on**, suffix normalization **off**, synonyms **on**, `k1=1.5`, and `b=0.5`. It achieves **16/20 top-five hits**, **MRR 0.5130**, and ties the best top-one count, **7/20**, with suffix normalization off alone.
+**Winner by top-five hits, using MRR to break ties:** BM25 with stop-word removal **on**, suffix normalization **off**, synonyms **on**, `k1=1.5`, and `b=0.5`. It achieves **15/20 top-five hits**, **MRR 0.4693**, and ties the best top-one count, **6/20**, with suffix normalization off alone.
 
 Slide-ready observations:
 
-- The winning combination raises top-five coverage from 70% to 80% and first-place hits from four to seven compared with baseline BM25.
-- Disabling the existing suffix rules increases top-five hits from 14 to 15 for BM25 and from four to eight for TF-IDF. This tests these simple suffix rules, not all stemming methods.
+- The winning combination raises top-five coverage from 70% to 75% and first-place hits from four to six compared with baseline BM25.
+- Disabling the existing suffix rules leaves BM25 top-five hits at 14 but raises MRR from 0.4264 to 0.4551 and raises TF-IDF top-five hits from four to eight. This tests these simple suffix rules, not all stemming methods.
 - Retaining stop words reduces BM25 top-five hits to 13 but raises TF-IDF hits to five. Measured searches take longer for both methods.
-- Disabling synonyms reduces BM25 top-five hits from 14 to 12. TF-IDF stays at four hits, with slightly lower MRR (0.1485 to 0.1460).
-- Changing `k1` or `b` alone leaves BM25 top-five hits unchanged at 14. Both improve MRR; `b=0.5` improves it more, from 0.4264 to 0.4887.
+- Disabling synonyms reduces BM25 top-five hits from 14 to 12. TF-IDF stays at four hits, with slightly lower MRR (0.1481 to 0.1455).
+- Changing `k1` or `b` alone leaves BM25 top-five hits unchanged at 14. Both improve MRR; `b=0.5` improves it more, from 0.4264 to 0.4637.
 
-**Limits:** There are only 20 queries. Settings, including the combined follow-up, were compared on this same benchmark rather than a separate test set. Under the current scoring, each query credits at most one expected title, so **Precision@5 has a maximum of 1/5 = 0.2**. Timing depends on the machine and system load.
+**Limits:** There are only 20 queries. Settings, including the combined follow-up, were compared on this same benchmark rather than a separate test set. The combined follow-up was chosen from an earlier run that matched titles only; with release-year labels, it remains the best setup. Under the current scoring, each query credits at most one expected title, so **Precision@5 has a maximum of 1/5 = 0.2**. Timing depends on the machine and system load.
 
 
 ## Evaluation
 
-The benchmark in `app.py` pairs 20 scene queries with an expected movie title and release year. A result only counts if both match because some titles appear more than once in a dataset, such as Psycho (1960 and 1998) and Ghostbusters (1984 and 2016).
+The benchmark in `app.py` pairs 20 scene queries with an expected movie title and release year. A result only counts if both match because some titles appear more than once in the dataset, such as Psycho (1960 and 1998) and Ghostbusters (1984 and 2016).
 
 Each query has one correct movie. Precision@5 is the share of top 5 results that are correct, so its maximum is 0.20. Recall@5 is the share of queries where the correct movie appears in the top 5. MRR averages the reciprocal rank (1 / rank) of the correct movie across all queries, assigning zero if the correct movie is not retrieved. 
 

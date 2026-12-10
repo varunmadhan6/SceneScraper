@@ -1,21 +1,22 @@
 {
-  "created_at_utc": "2026-12-08T22:42:22.861475+00:00",
+  "created_at_utc": "2026-12-10T06:05:16.452756+00:00",
   "dataset": {
     "handle": "jrobischon/wikipedia-movie-plots",
-    "csv_path": "/Users/sreeakkina/Documents/CS410/SceneScraper/.cache/kagglehub/datasets/jrobischon/wikipedia-movie-plots/versions/1/wiki_movie_plots_deduped.csv",
+    "csv_path": "/Users/ashleetran/SceneScraper/.cache/kagglehub/datasets/jrobischon/wikipedia-movie-plots/versions/1/wiki_movie_plots_deduped.csv",
     "csv_sha256": "e5450142ff22420ec2229ab1ee5a567e771f001fc04ac9d7960b533c88e5993c",
     "version": "1"
   },
   "environment": {
-    "python": "3.14.0",
-    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.12.6",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
     "kagglehub": "1.0.3"
   },
   "code_sha256": {
-    "app.py": "a13e4a660e23a21faa9b7c9907b0b6670c31300ec83d6ee7b049dec377bb2c65",
-    "run_experiments.py": "7a452f4c621a7d6006e7a3f2a037efdb0129c82b78c2a70534217b09e40e8633"
+    "app.py": "ce3c0781f926a47891cc2231a39945e6eb1ef43ee8f2ec54bc7a7a7feadbcc95",
+    "run_experiments.py": "aea0c41bb4bf8dfd5a1a2c2d79ac54492f782920ba242ecd9b48041d291f300a"
   },
-  "benchmark": "Unmodified app.BENCHMARK; case-insensitive exact title match, first matching row.",
+  "benchmark": "app.BENCHMARK (title and release year labels); case-insensitive title and release year match, first matching row.",
+  "study_note": "The final combined setup was selected after the ten planned comparisons: suffix normalization off had the best top-five hits/MRR; b=0.5 was the best BM25 parameter variant. This follow-up uses the same benchmark, not a held-out test set.",
   "indexed_fields": [
     "title",
     "year",
@@ -33,7 +34,7 @@
     "best_by_top5_then_mrr": [
       "combined_no_suffix_b_0.5_bm25"
     ],
-    "best_top1_hits": 7,
+    "best_top1_hits": 6,
     "best_top1": [
       "no_suffix_normalization_bm25",
       "combined_no_suffix_b_0.5_bm25"
@@ -60,132 +61,132 @@
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 2,
-          "median_search_ms": 336.3244579959428
+          "median_search_ms": 36.582875065505505
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 3,
-          "median_search_ms": 100.29524999845307
+          "median_search_ms": 6.942166015505791
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 1,
-          "median_search_ms": 217.94112499628682
+          "median_search_ms": 21.224459167569876
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 2,
-          "median_search_ms": 112.6195000106236
+          "median_search_ms": 14.13474977016449
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 5,
-          "median_search_ms": 8.455666989902966
+          "median_search_ms": 6.625457666814327
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 1,
-          "median_search_ms": 107.62562500895001
+          "median_search_ms": 10.25724969804287
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 2,
-          "median_search_ms": 106.4956250047544
+          "median_search_ms": 9.063249919563532
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 3,
-          "median_search_ms": 220.70545800670516
+          "median_search_ms": 21.452334243804216
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 37,
-          "median_search_ms": 120.05779199535027
+          "median_search_ms": 17.430332954972982
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 4,
-          "median_search_ms": 321.3574580004206
+          "median_search_ms": 26.77683299407363
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 2,
-          "median_search_ms": 107.73412500566337
+          "median_search_ms": 10.927457828074694
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 40,
-          "median_search_ms": 118.35562498890795
+          "median_search_ms": 17.738249618560076
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 2,
-          "median_search_ms": 320.79729199176654
+          "median_search_ms": 28.302458114922047
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 9,
-          "median_search_ms": 6.9965000002412125
+          "median_search_ms": 5.408541765064001
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
+          "expected": "Psycho (1960)",
           "rank": 2,
-          "median_search_ms": 114.79083298763726
+          "median_search_ms": 14.468334149569273
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 1,
-          "median_search_ms": 214.82304199889768
+          "median_search_ms": 17.602624837309122
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 115.13400000694674
+          "median_search_ms": 13.747000135481358
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 30,
-          "median_search_ms": 227.32062499562744
+          "median_search_ms": 28.43708312138915
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 14,
-          "median_search_ms": 207.33012500568293
+          "median_search_ms": 15.434291679412127
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 7,
-          "median_search_ms": 118.54899999161717
+          "median_search_ms": 16.95391722023487
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 160.3879499991308,
+        "median_ms_per_search": 17.001470737159252,
         "batch_mean_ms_per_search": [
-          160.3879499991308,
-          160.2670375003072,
-          177.5740103512362
+          17.063981317915022,
+          17.001470737159252,
+          16.979156294837594
         ]
       }
     },
@@ -205,136 +206,136 @@
       "top5_hits": 4,
       "precision_at_5": 0.04,
       "recall_at_5": 0.2,
-      "mrr": 0.1485124151831228,
+      "mrr": 0.14805786972857735,
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 14,
-          "median_search_ms": 426.80762500094716
+          "median_search_ms": 35.57237470522523
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 34,
-          "median_search_ms": 105.59612499491777
+          "median_search_ms": 6.229666993021965
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 4,
-          "median_search_ms": 312.34483400476165
+          "median_search_ms": 22.06958318129182
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 6,
-          "median_search_ms": 208.69708299869671
+          "median_search_ms": 13.78270797431469
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 12,
-          "median_search_ms": 102.97750000609085
+          "median_search_ms": 6.281750276684761
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 2,
-          "median_search_ms": 108.11279200424906
+          "median_search_ms": 9.383625350892544
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 6,
-          "median_search_ms": 107.20450000371784
+          "median_search_ms": 9.505208116024733
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 35,
-          "median_search_ms": 311.5076669928385
+          "median_search_ms": 218.84629223495722
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 184,
-          "median_search_ms": 213.38400000240654
+          "median_search_ms": 17.057832796126604
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 11,
-          "median_search_ms": 318.2360420032637
+          "median_search_ms": 26.73704130575061
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 5,
-          "median_search_ms": 114.58683299133554
+          "median_search_ms": 10.68595889955759
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 75,
-          "median_search_ms": 216.81179100414738
+          "median_search_ms": 216.27245796844363
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 26,
-          "median_search_ms": 328.5932500002673
+          "median_search_ms": 27.67158392816782
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 49,
-          "median_search_ms": 5.955542001174763
+          "median_search_ms": 4.6417913399636745
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
-          "rank": 10,
-          "median_search_ms": 211.93133400811348
+          "expected": "Psycho (1960)",
+          "rank": 11,
+          "median_search_ms": 13.181542046368122
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 12,
-          "median_search_ms": 241.14620899490546
+          "median_search_ms": 17.073832917958498
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 207.28833400062285
+          "median_search_ms": 211.98454219847918
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 43,
-          "median_search_ms": 410.60329200990964
+          "median_search_ms": 28.483458794653416
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 23,
-          "median_search_ms": 212.8986660100054
+          "median_search_ms": 15.225000213831663
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 18,
-          "median_search_ms": 216.1475419998169
+          "median_search_ms": 16.671041026711464
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 225.38606260131928,
+        "median_ms_per_search": 56.50457697920501,
         "batch_mean_ms_per_search": [
-          225.38606260131928,
-          229.68986880005104,
-          221.60963549977168
+          66.43334582913667,
+          56.50457697920501,
+          56.268014619126916
         ]
       }
     },
@@ -358,132 +359,132 @@
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 1,
-          "median_search_ms": 493.72645901166834
+          "median_search_ms": 56.71158293262124
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 3,
-          "median_search_ms": 238.44491700583603
+          "median_search_ms": 21.362584084272385
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 1,
-          "median_search_ms": 474.67875000438653
+          "median_search_ms": 40.01862509176135
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 2,
-          "median_search_ms": 461.59304199682083
+          "median_search_ms": 32.21075003966689
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 5,
-          "median_search_ms": 369.9752079992322
+          "median_search_ms": 33.353166189044714
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 1,
-          "median_search_ms": 473.7389170040842
+          "median_search_ms": 43.058374896645546
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 2,
-          "median_search_ms": 471.3154589990154
+          "median_search_ms": 38.47741708159447
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 6,
-          "median_search_ms": 486.9883750070585
+          "median_search_ms": 50.90866703540087
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 37,
-          "median_search_ms": 486.791916002403
+          "median_search_ms": 54.39004208892584
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 4,
-          "median_search_ms": 488.59033299959265
+          "median_search_ms": 56.69733323156834
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 2,
-          "median_search_ms": 482.4301659973571
+          "median_search_ms": 50.32362509518862
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 37,
-          "median_search_ms": 469.1560829960508
+          "median_search_ms": 36.28270793706179
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 2,
-          "median_search_ms": 481.494958003168
+          "median_search_ms": 48.79433382302523
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 7,
-          "median_search_ms": 468.3184169989545
+          "median_search_ms": 37.919708993285894
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
+          "expected": "Psycho (1960)",
           "rank": 2,
-          "median_search_ms": 517.4969999934547
+          "median_search_ms": 77.15220795944333
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 1,
-          "median_search_ms": 504.1336249996675
+          "median_search_ms": 68.05670913308859
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 474.4382079952629
+          "median_search_ms": 41.29095794633031
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 30,
-          "median_search_ms": 485.2049170003738
+          "median_search_ms": 51.71562498435378
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 14,
-          "median_search_ms": 472.43641699606087
+          "median_search_ms": 41.52316693216562
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 7,
-          "median_search_ms": 474.46066699922085
+          "median_search_ms": 41.95766570046544
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 458.4414791504969,
+        "median_ms_per_search": 46.24897497706115,
         "batch_mean_ms_per_search": [
-          458.4414791504969,
-          461.8604980518285,
-          457.7923520002514
+          45.81182925030589,
+          61.94348961580545,
+          46.24897497706115
         ]
       }
     },
@@ -503,136 +504,136 @@
       "top5_hits": 5,
       "precision_at_5": 0.05,
       "recall_at_5": 0.25,
-      "mrr": 0.1503730981950663,
+      "mrr": 0.14991855274052085,
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 14,
-          "median_search_ms": 597.371124997153
+          "median_search_ms": 52.38383309915662
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 34,
-          "median_search_ms": 450.0108330103103
+          "median_search_ms": 242.0874168165028
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 4,
-          "median_search_ms": 584.2313329922035
+          "median_search_ms": 38.8285000808537
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 5,
-          "median_search_ms": 570.104166996316
+          "median_search_ms": 251.9397079013288
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 12,
-          "median_search_ms": 576.5290830022423
+          "median_search_ms": 32.65779186040163
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 2,
-          "median_search_ms": 586.5006660023937
+          "median_search_ms": 261.4285829477012
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 6,
-          "median_search_ms": 581.8175000022165
+          "median_search_ms": 38.03408285602927
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 34,
-          "median_search_ms": 590.5269169888925
+          "median_search_ms": 46.52525018900633
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 184,
-          "median_search_ms": 695.7085409958381
+          "median_search_ms": 266.69262489303946
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 11,
-          "median_search_ms": 597.0910000032745
+          "median_search_ms": 273.66254199296236
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 5,
-          "median_search_ms": 595.0644160038792
+          "median_search_ms": 44.88966707140207
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 74,
-          "median_search_ms": 587.6987499941606
+          "median_search_ms": 35.97375005483627
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 26,
-          "median_search_ms": 586.8130410090089
+          "median_search_ms": 263.0590829066932
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 50,
-          "median_search_ms": 576.9274579943158
+          "median_search_ms": 35.551459062844515
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
-          "rank": 10,
-          "median_search_ms": 713.8147910009138
+          "expected": "Psycho (1960)",
+          "rank": 11,
+          "median_search_ms": 283.76374999061227
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 12,
-          "median_search_ms": 650.825500008068
+          "median_search_ms": 56.582082994282246
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 618.5073329979787
+          "median_search_ms": 260.52687503397465
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 43,
-          "median_search_ms": 597.1403750008903
+          "median_search_ms": 48.50354231894016
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 23,
-          "median_search_ms": 603.1587500037858
+          "median_search_ms": 261.4472503773868
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 17,
-          "median_search_ms": 602.6718750072177
+          "median_search_ms": 40.47479201108217
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 613.9292124476924,
+        "median_ms_per_search": 141.97738752700388,
         "batch_mean_ms_per_search": [
-          607.0235831524769,
-          620.0374749496405,
-          613.9292124476924
+          141.97738752700388,
+          141.9397937366739,
+          142.79297082684934
         ]
       }
     },
@@ -648,140 +649,140 @@
         "b": 0.75
       },
       "document_count": 34886,
-      "top1_hits": 7,
-      "top5_hits": 15,
-      "precision_at_5": 0.15000000000000002,
-      "recall_at_5": 0.75,
-      "mrr": 0.49956552128427134,
+      "top1_hits": 6,
+      "top5_hits": 14,
+      "precision_at_5": 0.14,
+      "recall_at_5": 0.7,
+      "mrr": 0.4551210768398269,
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 1,
-          "median_search_ms": 338.0715830135159
+          "median_search_ms": 34.50579196214676
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 5,
-          "median_search_ms": 4.144833001191728
+          "median_search_ms": 3.5338331945240498
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 1,
-          "median_search_ms": 220.66295800323132
+          "median_search_ms": 30.63733270391822
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 2,
-          "median_search_ms": 12.343624999630265
+          "median_search_ms": 14.588916208595037
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 5,
-          "median_search_ms": 103.44791600073222
+          "median_search_ms": 7.1082087233662605
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 1,
-          "median_search_ms": 9.707167002488859
+          "median_search_ms": 10.735499672591686
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 1,
-          "median_search_ms": 8.013290993403643
+          "median_search_ms": 8.524625096470118
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 4,
-          "median_search_ms": 212.93937499285676
+          "median_search_ms": 21.488875150680542
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 99,
-          "median_search_ms": 119.4503330043517
+          "median_search_ms": 30.39841679856181
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 3,
-          "median_search_ms": 222.2973330062814
+          "median_search_ms": 28.740250039845705
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 2,
-          "median_search_ms": 12.332084006629884
+          "median_search_ms": 10.823209304362535
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 44,
-          "median_search_ms": 211.81795799930114
+          "median_search_ms": 15.784167218953371
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 2,
-          "median_search_ms": 231.3247499987483
+          "median_search_ms": 28.48904114216566
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 7,
-          "median_search_ms": 5.970708007225767
+          "median_search_ms": 4.690582863986492
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
-          "rank": 1,
-          "median_search_ms": 110.00270799559075
+          "expected": "Psycho (1960)",
+          "rank": 9,
+          "median_search_ms": 10.67895907908678
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 1,
-          "median_search_ms": 120.16537500312552
+          "median_search_ms": 17.21962494775653
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 111.96787499648053
+          "median_search_ms": 11.297333985567093
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 64,
-          "median_search_ms": 227.56133299844805
+          "median_search_ms": 24.750041775405407
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 15,
-          "median_search_ms": 110.77008298889268
+          "median_search_ms": 10.289457626640797
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 4,
-          "median_search_ms": 117.1897500025807
+          "median_search_ms": 15.092709101736546
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 125.40817694898578,
+        "median_ms_per_search": 18.69366061873734,
         "batch_mean_ms_per_search": [
-          125.40817694898578,
-          121.58467894987552,
-          125.81926665152423
+          14.071399997919798,
+          23.108693747781217,
+          18.69366061873734
         ]
       }
     },
@@ -801,136 +802,136 @@
       "top5_hits": 8,
       "precision_at_5": 0.07999999999999999,
       "recall_at_5": 0.4,
-      "mrr": 0.19686853832442067,
+      "mrr": 0.19388558377896611,
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 3,
-          "median_search_ms": 437.9940000071656
+          "median_search_ms": 39.18812470510602
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 22,
-          "median_search_ms": 3.4631250018719584
+          "median_search_ms": 2.9555829241871834
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 3,
-          "median_search_ms": 318.6508750077337
+          "median_search_ms": 23.0831247754395
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 5,
-          "median_search_ms": 116.44737499591429
+          "median_search_ms": 11.953833047300577
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 11,
-          "median_search_ms": 6.357959005981684
+          "median_search_ms": 5.068250000476837
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 5,
-          "median_search_ms": 106.39541699492838
+          "median_search_ms": 7.6442076824605465
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 2,
-          "median_search_ms": 105.70770800404716
+          "median_search_ms": 6.356374826282263
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 25,
-          "median_search_ms": 214.85395899799187
+          "median_search_ms": 14.493665657937527
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 340,
-          "median_search_ms": 226.06633299437817
+          "median_search_ms": 15.702541917562485
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 8,
-          "median_search_ms": 322.11566700425465
+          "median_search_ms": 29.221707955002785
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 4,
-          "median_search_ms": 112.70670799422078
+          "median_search_ms": 13.573207892477512
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 66,
-          "median_search_ms": 224.05175000312738
+          "median_search_ms": 15.348666347563267
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 15,
-          "median_search_ms": 342.5687909912085
+          "median_search_ms": 26.6869580373168
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 40,
-          "median_search_ms": 5.667082994477823
+          "median_search_ms": 4.1747922077775
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
-          "rank": 11,
-          "median_search_ms": 120.92174999997951
+          "expected": "Psycho (1960)",
+          "rank": 32,
+          "median_search_ms": 10.40124986320734
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 2,
-          "median_search_ms": 224.49187500751577
+          "median_search_ms": 231.57516587525606
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 118.65191700053401
+          "median_search_ms": 11.836624704301357
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 55,
-          "median_search_ms": 337.4904590018559
+          "median_search_ms": 25.381541810929775
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 24,
-          "median_search_ms": 122.74099999922328
+          "median_search_ms": 10.577250272035599
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 17,
-          "median_search_ms": 226.36004199739546
+          "median_search_ms": 15.154875349253416
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 190.51578759899712,
+        "median_ms_per_search": 47.05782071687281,
         "batch_mean_ms_per_search": [
-          189.49357094970765,
-          190.51578759899712,
-          201.0998394980561
+          47.05782071687281,
+          62.26026036310941,
+          46.42688948661089
         ]
       }
     },
@@ -954,132 +955,132 @@
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 10,
-          "median_search_ms": 213.83408299880102
+          "median_search_ms": 20.927667152136564
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 13,
-          "median_search_ms": 8.385291002923623
+          "median_search_ms": 6.542041897773743
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 1,
-          "median_search_ms": 214.01833300478756
+          "median_search_ms": 20.963124930858612
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 2,
-          "median_search_ms": 111.61020900181029
+          "median_search_ms": 14.109458308666945
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 5,
-          "median_search_ms": 101.47962499468122
+          "median_search_ms": 6.5521658398211
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 1,
-          "median_search_ms": 105.25266699551139
+          "median_search_ms": 10.382416192442179
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 2,
-          "median_search_ms": 11.795166996307671
+          "median_search_ms": 9.048083331435919
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 1,
-          "median_search_ms": 214.65108399570454
+          "median_search_ms": 20.90616710484028
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 37,
-          "median_search_ms": 210.225624992745
+          "median_search_ms": 17.215166240930557
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 4,
-          "median_search_ms": 220.9622080117697
+          "median_search_ms": 26.740666944533587
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 2,
-          "median_search_ms": 108.04495800402947
+          "median_search_ms": 10.9220826998353
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 40,
-          "median_search_ms": 210.2936659939587
+          "median_search_ms": 17.478042282164097
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 2,
-          "median_search_ms": 224.16270899702795
+          "median_search_ms": 29.130375012755394
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 9,
-          "median_search_ms": 6.984708990785293
+          "median_search_ms": 5.452833138406277
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
+          "expected": "Psycho (1960)",
           "rank": 2,
-          "median_search_ms": 113.52149999584071
+          "median_search_ms": 14.264541678130627
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 1,
-          "median_search_ms": 209.32912499119993
+          "median_search_ms": 17.463665921241045
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 111.28495799493976
+          "median_search_ms": 13.574458193033934
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 30,
-          "median_search_ms": 315.92958299734164
+          "median_search_ms": 28.917625080794096
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 14,
-          "median_search_ms": 113.71887499990407
+          "median_search_ms": 15.230791177600622
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 7,
-          "median_search_ms": 208.5442499956116
+          "median_search_ms": 16.820040997117758
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 151.8839604483219,
+        "median_ms_per_search": 16.169429128058255,
         "batch_mean_ms_per_search": [
-          155.95358754871995,
-          151.8839604483219,
-          151.70464159891708
+          16.24144376255572,
+          16.169429128058255,
+          16.106618870981038
         ]
       }
     },
@@ -1099,136 +1100,136 @@
       "top5_hits": 4,
       "precision_at_5": 0.04,
       "recall_at_5": 0.2,
-      "mrr": 0.14595631747522245,
+      "mrr": 0.145501772020677,
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 42,
-          "median_search_ms": 308.6782499885885
+          "median_search_ms": 22.08295837044716
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 45,
-          "median_search_ms": 101.13183400244452
+          "median_search_ms": 6.191333755850792
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 4,
-          "median_search_ms": 309.4120410096366
+          "median_search_ms": 21.819083020091057
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 6,
-          "median_search_ms": 203.5559999931138
+          "median_search_ms": 13.936084229499102
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 12,
-          "median_search_ms": 101.23108299740124
+          "median_search_ms": 6.328334100544453
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 2,
-          "median_search_ms": 105.89620799873956
+          "median_search_ms": 9.542375337332487
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 6,
-          "median_search_ms": 105.86954200698528
+          "median_search_ms": 9.760166052728891
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 31,
-          "median_search_ms": 307.8971659997478
+          "median_search_ms": 21.95333270356059
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 184,
-          "median_search_ms": 211.5960829978576
+          "median_search_ms": 17.556583043187857
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 11,
-          "median_search_ms": 315.50300000526477
+          "median_search_ms": 27.386541943997145
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 5,
-          "median_search_ms": 108.27095800777897
+          "median_search_ms": 11.264374945312738
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 75,
-          "median_search_ms": 209.38870900135953
+          "median_search_ms": 18.464541994035244
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 26,
-          "median_search_ms": 315.8196250005858
+          "median_search_ms": 28.703374788165092
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 49,
-          "median_search_ms": 98.66816599969752
+          "median_search_ms": 4.843916743993759
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
-          "rank": 10,
-          "median_search_ms": 203.30350000585895
+          "expected": "Psycho (1960)",
+          "rank": 11,
+          "median_search_ms": 13.78291705623269
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 12,
-          "median_search_ms": 214.63137499813456
+          "median_search_ms": 17.888791859149933
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 205.47945800353773
+          "median_search_ms": 14.534707646816969
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 43,
-          "median_search_ms": 319.707084010588
+          "median_search_ms": 29.703457839787006
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 23,
-          "median_search_ms": 206.61387499421835
+          "median_search_ms": 15.464791096746922
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 18,
-          "median_search_ms": 210.9239580022404
+          "median_search_ms": 17.182332929223776
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 209.04597694752738,
+        "median_ms_per_search": 56.43612928688526,
         "batch_mean_ms_per_search": [
-          212.62957904982613,
-          209.04597694752738,
-          208.2652645505732
+          56.28163556102663,
+          66.57617895398289,
+          56.43612928688526
         ]
       }
     },
@@ -1252,132 +1253,132 @@
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 1,
-          "median_search_ms": 340.2392080024583
+          "median_search_ms": 37.59695868939161
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 5,
-          "median_search_ms": 9.262124993256293
+          "median_search_ms": 7.184583228081465
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 1,
-          "median_search_ms": 223.3910420036409
+          "median_search_ms": 21.2759580463171
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 2,
-          "median_search_ms": 113.38916700333357
+          "median_search_ms": 14.25554184243083
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 5,
-          "median_search_ms": 103.62458400777541
+          "median_search_ms": 6.641333922743797
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 1,
-          "median_search_ms": 112.73416600306518
+          "median_search_ms": 10.23391680791974
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 2,
-          "median_search_ms": 11.748292003176175
+          "median_search_ms": 9.019291028380394
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 4,
-          "median_search_ms": 216.3035419944208
+          "median_search_ms": 21.620874758809805
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 32,
-          "median_search_ms": 210.29141701001208
+          "median_search_ms": 17.26395869627595
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 4,
-          "median_search_ms": 220.5276249878807
+          "median_search_ms": 26.964624878019094
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 2,
-          "median_search_ms": 108.90245898917783
+          "median_search_ms": 11.45691704005003
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 41,
-          "median_search_ms": 211.01570798782632
+          "median_search_ms": 18.314708024263382
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 2,
-          "median_search_ms": 225.5541660124436
+          "median_search_ms": 29.268416110426188
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 7,
-          "median_search_ms": 6.633209006395191
+          "median_search_ms": 5.678875371813774
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
+          "expected": "Psycho (1960)",
           "rank": 2,
-          "median_search_ms": 205.9627919952618
+          "median_search_ms": 14.461874961853027
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 1,
-          "median_search_ms": 115.55125001177657
+          "median_search_ms": 17.251542303711176
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 111.91799999505747
+          "median_search_ms": 13.785583898425102
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 27,
-          "median_search_ms": 315.5563750042347
+          "median_search_ms": 30.621333047747612
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 14,
-          "median_search_ms": 113.69170900434256
+          "median_search_ms": 15.87325008586049
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 7,
-          "median_search_ms": 209.72608400916215
+          "median_search_ms": 17.42987520992756
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 159.74072284952854,
+        "median_ms_per_search": 17.17697912827134,
         "batch_mean_ms_per_search": [
-          157.76150000019697,
-          163.3270583995909,
-          159.74072284952854
+          20.611935388296843,
+          17.169462656602263,
+          17.17697912827134
         ]
       }
     },
@@ -1393,140 +1394,140 @@
         "b": 0.5
       },
       "document_count": 34886,
-      "top1_hits": 6,
+      "top1_hits": 5,
       "top5_hits": 14,
       "precision_at_5": 0.14,
       "recall_at_5": 0.7,
-      "mrr": 0.488695037401934,
+      "mrr": 0.46369503740193396,
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 1,
-          "median_search_ms": 250.04370899114292
+          "median_search_ms": 37.73358277976513
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 4,
-          "median_search_ms": 103.69333300332073
+          "median_search_ms": 7.446334231644869
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 1,
-          "median_search_ms": 217.14287500071805
+          "median_search_ms": 22.194416727870703
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 2,
-          "median_search_ms": 112.67737500020303
+          "median_search_ms": 14.045957941561937
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 3,
-          "median_search_ms": 102.45591698912904
+          "median_search_ms": 7.280624937266111
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 1,
-          "median_search_ms": 12.621832996956073
+          "median_search_ms": 10.538207832723856
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 2,
-          "median_search_ms": 105.82262500247452
+          "median_search_ms": 9.586665779352188
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 3,
-          "median_search_ms": 216.1140840034932
+          "median_search_ms": 21.903416141867638
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 27,
-          "median_search_ms": 210.213999991538
+          "median_search_ms": 18.4494168497622
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 3,
-          "median_search_ms": 221.80062500410713
+          "median_search_ms": 27.648583985865116
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 2,
-          "median_search_ms": 108.13362500630319
+          "median_search_ms": 11.523291002959013
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 29,
-          "median_search_ms": 116.98887500097044
+          "median_search_ms": 18.01095763221383
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 2,
-          "median_search_ms": 317.387167000561
+          "median_search_ms": 29.490625020116568
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 6,
-          "median_search_ms": 6.9572080101352185
+          "median_search_ms": 5.87658304721117
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
-          "rank": 1,
-          "median_search_ms": 113.40783401101362
+          "expected": "Psycho (1960)",
+          "rank": 2,
+          "median_search_ms": 14.753667172044516
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 1,
-          "median_search_ms": 209.53562500653788
+          "median_search_ms": 17.879958264529705
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 112.26725000597071
+          "median_search_ms": 14.164582826197147
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 28,
-          "median_search_ms": 316.70187499548774
+          "median_search_ms": 28.79483299329877
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 12,
-          "median_search_ms": 112.66470799455419
+          "median_search_ms": 15.119249932467937
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 6,
-          "median_search_ms": 212.48612499039154
+          "median_search_ms": 18.010041676461697
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 159.12826464991667,
+        "median_ms_per_search": 17.62804356403649,
         "batch_mean_ms_per_search": [
-          167.3984853507136,
-          159.12826464991667,
-          158.1605479492282
+          17.62804356403649,
+          17.778541683219373,
+          17.38344165496528
         ]
       }
     },
@@ -1542,143 +1543,142 @@
         "b": 0.5
       },
       "document_count": 34886,
-      "top1_hits": 7,
-      "top5_hits": 16,
-      "precision_at_5": 0.16000000000000003,
-      "recall_at_5": 0.8,
-      "mrr": 0.5130238095238094,
+      "top1_hits": 6,
+      "top5_hits": 15,
+      "precision_at_5": 0.15000000000000002,
+      "recall_at_5": 0.75,
+      "mrr": 0.4692738095238094,
       "rows": [
         {
           "query": "a kid defends his house with traps against two burglars",
-          "expected": "Home Alone",
+          "expected": "Home Alone (1990)",
           "rank": 1,
-          "median_search_ms": 238.55870800616685
+          "median_search_ms": 34.71129201352596
         },
         {
           "query": "a shark attacks swimmers at a seaside resort",
-          "expected": "Jaws",
+          "expected": "Jaws (1975)",
           "rank": 4,
-          "median_search_ms": 4.5112499938113615
+          "median_search_ms": 3.8612503558397293
         },
         {
           "query": "a weatherman wakes up repeating the same day",
-          "expected": "Groundhog Day",
+          "expected": "Groundhog Day (1993)",
           "rank": 1,
-          "median_search_ms": 218.50095900299493
+          "median_search_ms": 20.215540658682585
         },
         {
           "query": "a girl follows a yellow brick road with a scarecrow",
-          "expected": "The Wizard of Oz",
+          "expected": "The Wizard of Oz (1939)",
           "rank": 2,
-          "median_search_ms": 109.70370800350793
+          "median_search_ms": 9.71325021237135
         },
         {
           "query": "a romance aboard an ocean liner that hits an iceberg",
-          "expected": "Titanic",
+          "expected": "Titanic (1997)",
           "rank": 4,
-          "median_search_ms": 7.893332993262447
+          "median_search_ms": 5.805457942187786
         },
         {
           "query": "dinosaurs escape from a theme park on an island",
-          "expected": "Jurassic Park",
+          "expected": "Jurassic Park (1993)",
           "rank": 1,
-          "median_search_ms": 106.92079199361615
+          "median_search_ms": 7.927500177174807
         },
         {
           "query": "a hacker learns reality is a simulation controlled by machines",
-          "expected": "The Matrix",
+          "expected": "The Matrix (1999)",
           "rank": 1,
-          "median_search_ms": 7.930374995339662
+          "median_search_ms": 6.2819579616189
         },
         {
           "query": "a boy hides an alien and helps it phone home",
-          "expected": "E.T. the Extra-Terrestrial",
+          "expected": "E.T. the Extra-Terrestrial (1982)",
           "rank": 3,
-          "median_search_ms": 117.55574999551754
+          "median_search_ms": 15.092916786670685
         },
         {
           "query": "a teenager travels to the past in a time traveling car",
-          "expected": "Back to the Future",
+          "expected": "Back to the Future (1985)",
           "rank": 84,
-          "median_search_ms": 212.75758299452718
+          "median_search_ms": 16.399291809648275
         },
         {
           "query": "a lion cub returns to take back his kingdom from his uncle",
-          "expected": "The Lion King",
+          "expected": "The Lion King (1994)",
           "rank": 3,
-          "median_search_ms": 124.98674998641945
+          "median_search_ms": 21.286750212311745
         },
         {
           "query": "a clownfish crosses the ocean to rescue his son",
-          "expected": "Finding Nemo",
+          "expected": "Finding Nemo (2003)",
           "rank": 2,
-          "median_search_ms": 109.37425000884105
+          "median_search_ms": 9.597749914973974
         },
         {
           "query": "a prisoner befriends another inmate and plans a quiet escape",
-          "expected": "The Shawshank Redemption",
+          "expected": "The Shawshank Redemption (1994)",
           "rank": 35,
-          "median_search_ms": 116.46229100006167
+          "median_search_ms": 14.257083181291819
         },
         {
           "query": "a man recounts his life while waiting at a bus stop",
-          "expected": "Forrest Gump",
+          "expected": "Forrest Gump (1994)",
           "rank": 2,
-          "median_search_ms": 227.59766700619366
+          "median_search_ms": 27.398624923080206
         },
         {
           "query": "an FBI trainee consults an imprisoned cannibal to catch a killer",
-          "expected": "The Silence of the Lambs",
+          "expected": "The Silence of the Lambs (1991)",
           "rank": 4,
-          "median_search_ms": 5.946999997831881
+          "median_search_ms": 4.930458962917328
         },
         {
           "query": "a motel guest is murdered in the shower by a killer tied to his mother",
-          "expected": "Psycho",
-          "rank": 1,
-          "median_search_ms": 110.62037499505095
+          "expected": "Psycho (1960)",
+          "rank": 8,
+          "median_search_ms": 10.984749998897314
         },
         {
           "query": "a family is snowed in at an isolated hotel with a violent father",
-          "expected": "The Shining",
+          "expected": "The Shining (1980)",
           "rank": 1,
-          "median_search_ms": 216.510208992986
+          "median_search_ms": 17.095207702368498
         },
         {
           "query": "scientists trap ghosts with proton packs in New York",
-          "expected": "Ghostbusters",
+          "expected": "Ghostbusters (1984)",
           "rank": 1,
-          "median_search_ms": 111.90720899321605
+          "median_search_ms": 11.459707748144865
         },
         {
           "query": "a cyborg travels back in time to kill a woman",
-          "expected": "The Terminator",
+          "expected": "The Terminator (1984)",
           "rank": 50,
-          "median_search_ms": 229.6080000087386
+          "median_search_ms": 24.019291158765554
         },
         {
           "query": "a boxer gets a shot at the heavyweight champion",
-          "expected": "Rocky",
+          "expected": "Rocky (1976)",
           "rank": 12,
-          "median_search_ms": 13.385041995206848
+          "median_search_ms": 10.276500135660172
         },
         {
           "query": "a whole life is secretly broadcast as a television show",
-          "expected": "The Truman Show",
+          "expected": "The Truman Show (1998)",
           "rank": 5,
-          "median_search_ms": 212.44529201067053
+          "median_search_ms": 15.217749867588282
         }
       ],
       "query_count": 20,
       "timing": {
-        "median_ms_per_search": 124.65504175052047,
+        "median_ms_per_search": 14.380479184910655,
         "batch_mean_ms_per_search": [
-          124.65504175052047,
-          122.34120834837086,
-          126.74024794978322
+          14.380479184910655,
+          14.28169570863247,
+          14.519064454361796
         ]
       }
     }
-  ],
-  "study_note": "The final combined setup was selected after the ten planned comparisons: suffix normalization off had the best top-five hits/MRR; b=0.5 was the best BM25 parameter variant. This follow-up uses the same benchmark, not a held-out test set."
+  ]
 }

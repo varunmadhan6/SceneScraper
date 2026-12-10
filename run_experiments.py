@@ -31,13 +31,13 @@ STUDY_NOTE = ("The final combined setup was selected after the ten planned compa
 
 def measure_setup(name, method, data, repeats):
     report = app.evaluate(method, data=data)
-    for query, _ in app.BENCHMARK:
+    for query, _, _ in app.BENCHMARK:
         app.rank_movies(query, method, 5, data=data)
     samples = [[] for _ in app.BENCHMARK]
     batch_means = []
     for _ in range(repeats):
         batch = []
-        for i, (query, _) in enumerate(app.BENCHMARK):
+        for i, (query, _, _) in enumerate(app.BENCHMARK):
             start = perf_counter()
             app.rank_movies(query, method, 5, data=data)
             elapsed_ms = (perf_counter() - start) * 1000
@@ -120,7 +120,7 @@ def main():
         "environment": {"python": platform.python_version(), "platform": platform.platform(),
                         "kagglehub": version("kagglehub")},
         "code_sha256": {path.name: sha256(path) for path in (app.ROOT / "app.py", Path(__file__).resolve())},
-        "benchmark": "Unmodified app.BENCHMARK; case-insensitive exact title match, first matching row.",
+        "benchmark": "app.BENCHMARK (title and release year labels); case-insensitive title and release year match, first matching row.",
         "study_note": STUDY_NOTE,
         "indexed_fields": ["title", "year", "genre", "plot"],
         "timing_protocol": {
